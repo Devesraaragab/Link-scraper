@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Link Scraper</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* FORM */
+        .form-box {
+            background: #020617;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-box input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: #020617;
+            color: white;
+            border: 1px solid #334155;
+            font-size: 14px;
+        }
+
+        .form-box button {
+            padding: 14px 25px;
+            border-radius: 10px;
+            border: none;
+            background: #38bdf8;
+            color: #020617;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-box button:hover {
+            background: #0ea5e9;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #020617;
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid #1e293b;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .text {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .url {
+            font-size: 14px;
+            color: #38bdf8;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .url:hover {
+            text-decoration: underline;
+        }
+
+        .actions {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            opacity: 0.6;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔗 Website Link Scraper</h1>
+
+    <!-- FORM -->
+    <form method="POST" class="form-box">
+        {% csrf_token %}
+        <input type="url" name="page" placeholder="Enter website URL (https://example.com)" required>
+        <button type="submit">Scrape</button>
+    </form>
+
+    <!-- LINKS -->
+    {% if data %}
+        <div class="grid">
+            {% for link in data %}
+                <div class="card">
+                    <div class="text">
+                        {{ link.name|default:"No text available" }}
+                    </div>
+
+                    <a class="url" href="{{ link.address }}" target="_blank">
+                        {{ link.address }}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'clear' %}">
+                <button class="delete-btn">Delete All Links</button>
+            </a>
+        </div>
+    {% else %}
+        <div class="empty">No links scraped yet</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
